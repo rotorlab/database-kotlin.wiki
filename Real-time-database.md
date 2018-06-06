@@ -61,15 +61,15 @@ public void progress(int value) {
     Log.e(TAG, "loading " + path + " : " + value + " %");
 }
 ```
-After work with objects, changes must be synchronized with servers. Call `Database.sync(path: String)` method to sync it.
+After work with objects, changes must be synchronized with servers. Call `sync(path: String)` method to sync it.
 ```java
 Database.sync("/myObjects/objectA");
 ```
-Remove listener in server by calling `Database.unlisten(path: String)`.
+Remove listener in server by calling `unlisten(path: String)`.
 ```java
 Database.unlisten("/myObjects/objectA");
 ```
-Remove reference in database by calling `Database.remove(path: String)`. `onDestroy` will be called.
+Remove reference in database by calling `remove(path: String)`. `onDestroy` will be called.
 ```java
 Database.remove("/myObjects/objectA");
 ```
