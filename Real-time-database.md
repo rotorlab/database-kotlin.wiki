@@ -1,10 +1,39 @@
-Rotor Database allows devices to work with the same objects by listening the same `path`. When an object is listened, the library says to Rotor server your device is waiting for changes on that `path`, so every time any device makes a change on that (object), the differences are calculated and replicated on all devices listening.
+Database allows devices to work with the same objects by listening the same `path`. When an object is listened, the library says to Rotor server your device is waiting for changes on that `path`, so every time any device makes a change on that (object), the differences are calculated and replicated on all devices listening.
  
+--------------------------------------------------
+Database works with Java objects.
+```java
+class ObjectA {
+ 
+    @SerializedName("value")
+    @Expose
+    String value;
+ 
+    public ObjectA() {
+        // nothing to do here
+    }
+ 
+    public ObjectA(String value) {
+        this.value = value;
+    }
+ 
+    public void setValue(String value) {
+        this.value = vaue;
+    }
+ 
+    public void getValue() {
+        return value;
+    }
+ 
+}
+```
 --------------------------------------------------
 `listen(database: String, path: String, object: Reference<T>(T::class.java))` method has a simple **object lifecycle interface** which controls every object state.
 
 ```kotlin
 // kotlin
+var objectA: ObjectA ? = null
+ 
 Database.listen("database",                       // database name
        "/myObjects/objectA",                      // object path
        Reference<ObjectA>(ObjectA::class.java) {  // reference lifecycle
@@ -26,6 +55,7 @@ Database.listen("database",                       // database name
 #### onCreate
 Called when object is not created in remote DB yet. Object is defined and synchronized with server here. This method won't be called if object already exists on server, `onChange` method will be called instead.
 ```java
+// java
 @Override
 public void onCreate() {
     objectA = new ObjectA("foo");
