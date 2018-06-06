@@ -1,5 +1,6 @@
 Rotor Database allows devices to work with the same objects by listening the same `path`. When an object is listened, the library says to Rotor server your device is waiting for changes on that `path`, so every time any device makes a change on that (object), the differences are calculated and replicated on all devices listening.
-For that we have `listen()` method which has a simple **object lifecycle interface** for control every object state.
+
+`listen()` method has a simple **object lifecycle interface** which controls every object state.
 
 ```kotlin
 // kotlin
