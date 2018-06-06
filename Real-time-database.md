@@ -5,19 +5,22 @@ Rotor Database allows devices to work with the same objects by listening the sam
 
 ```kotlin
 // kotlin
-Database.listen("database", "/myObjects/objectA", Reference<ObjectA>(ObjectA::class.java) {
+Database.listen("database",
+                "/myObjects/objectA",
+                Reference<ObjectA>(ObjectA::class.java) {
  
-    fun onCreate()
+                    fun onCreate()
  
-    fun onUpdate(): ObjectA ?
+                    fun onUpdate(): ObjectA ?
  
-    fun onChanged(ref: ObjectA)
+                    fun onChanged(ref: ObjectA)
     
-    fun onDestroy()
+                    fun onDestroy()
  
-    fun progress(value: Int)
-    
-})
+                    fun progress(value: Int)
+               
+                }
+)
 ```
 
 #### onCreate
