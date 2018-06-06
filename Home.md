@@ -6,9 +6,9 @@
 
 Welcome to the **Rotor Database Android library - wiki**, here you'll find all information about the implementation and use of Rotor Database library.
 
-[Get Started](https://github.com/rotorlab/core-kotlin/wiki/Get-Started)
+[Get Started](https://github.com/rotorlab/database-kotlin/wiki/Get-Started)
 
-[Background Service](https://github.com/rotorlab/core-kotlin/wiki/Background-Service)
+[Real Time Database](https://github.com/rotorlab/database-kotlin/wiki/Real-time-database)
  
 Rotor Database is a complementary module for Rotor Core (kotlin). It allows to work with shared (Java) objects between many devices offering users real time changes and better mobile data consumption. 
 
